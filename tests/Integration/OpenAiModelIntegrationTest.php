@@ -218,6 +218,32 @@ describe('GPT-5 family', function () {
     });
 })->group('openai', 'gpt5');
 
+describe('GPT-5.6 family', function () {
+    it('can extract fields using GPT-5.6 models', function (string $model) {
+        $sample = Text::text('Invoice #INV-2026-0042, Date: 2026-11-30, Customer: Acme Ltd, Total: £1,250.00');
+
+        $data = Extractor::fields($sample,
+            fields: [
+                'invoice_number',
+                'date' => 'in YYYY-MM-DD format',
+                'customer',
+                'total' => 'as a number',
+            ],
+            model: $model,
+            maxTokens: 1000,
+        );
+
+        expect($data)->toBeArray()
+            ->and($data['invoice_number'])->toBe('INV-2026-0042')
+            ->and($data['date'])->toBe('2026-11-30')
+            ->and($data['customer'])->toContain('Acme');
+    })->with([
+        Engine::GPT_5_6_SOL,
+        Engine::GPT_5_6_TERRA,
+        Engine::GPT_5_6_LUNA,
+    ]);
+})->group('openai', 'gpt5');
+
 describe('GPT-6 family', function () {
     it('can extract fields using gpt-6-luna', function () {
         $sample = Text::text('Product: MacBook Pro 16", Price: $2,499.00, SKU: MBP16-M4-2025, In Stock: Yes');
@@ -272,13 +298,39 @@ describe('GPT-6 family', function () {
                 'price_range',
             ],
             model: Engine::GPT_6_1_SOL,
-            maxTokens: 500,
+            maxTokens: 1000,
         );
 
         expect($data)->toBeArray()
             ->and($data['restaurant_name'])->toContain('Sushi')
             ->and($data['cuisine'])->toContain('Japanese');
     });
+
+    it('can extract fields using the remaining GPT-6 models', function (string $model) {
+        $sample = Text::text('Invoice #INV-2026-0042, Date: 2026-11-30, Customer: Acme Ltd, Total: £1,250.00');
+
+        $data = Extractor::fields($sample,
+            fields: [
+                'invoice_number',
+                'date' => 'in YYYY-MM-DD format',
+                'customer',
+                'total' => 'as a number',
+            ],
+            model: $model,
+            maxTokens: 1000,
+        );
+
+        expect($data)->toBeArray()
+            ->and($data['invoice_number'])->toBe('INV-2026-0042')
+            ->and($data['date'])->toBe('2026-11-30')
+            ->and($data['customer'])->toContain('Acme');
+    })->with([
+        Engine::GPT_6_3_ASTRA,
+        Engine::GPT_6_2_ASTRA,
+        Engine::GPT_6_2_SOL,
+        Engine::GPT_6_ASTRA,
+        Engine::GPT_6_SOL,
+    ]);
 })->group('openai', 'gpt6');
 
 describe('O1 reasoning models', function () {
@@ -325,6 +377,31 @@ describe('GPT-5 vision', function () {
     });
 })->group('openai', 'gpt5', 'vision');
 
+describe('GPT-5.6 vision', function () {
+    it('can extract data from an image using GPT-5.6 models', function (string $model) {
+        $image = ImageContent::file(__DIR__.'/../samples/grocery-receipt-norwegian-spar.jpg');
+
+        $data = Extractor::fields($image,
+            fields: [
+                'store_name' => 'name of the grocery store',
+                'total' => 'total amount as a number',
+                'currency' => 'currency code',
+            ],
+            model: $model,
+            maxTokens: 1000,
+        );
+
+        expect($data)->toBeArray()
+            ->and($data)->toHaveKey('store_name')
+            ->and($data)->toHaveKey('total')
+            ->and($data['currency'])->toBe('NOK');
+    })->with([
+        Engine::GPT_5_6_SOL,
+        Engine::GPT_5_6_TERRA,
+        Engine::GPT_5_6_LUNA,
+    ]);
+})->group('openai', 'gpt5', 'vision');
+
 describe('GPT-6 vision', function () {
     it('can extract data from an image using gpt-6-luna', function () {
         $image = ImageContent::file(__DIR__.'/../samples/grocery-receipt-norwegian-spar.jpg');
@@ -345,7 +422,7 @@ describe('GPT-6 vision', function () {
             ->and($data['currency'])->toBe('NOK');
     });
 
-    it('can extract data from an image using gpt-6-1-terra', function () {
+    it('can extract data from an image using gpt-6.1-terra', function () {
         $image = ImageContent::file(__DIR__.'/../samples/grocery-receipt-norwegian-spar.jpg');
 
         $data = Extractor::fields($image,
@@ -364,7 +441,7 @@ describe('GPT-6 vision', function () {
             ->and($data['currency'])->toBe('NOK');
     });
 
-    it('can extract data from an image using gpt-6-1-sol', function () {
+    it('can extract data from an image using gpt-6.1-sol', function () {
         $image = ImageContent::file(__DIR__.'/../samples/grocery-receipt-norwegian-spar.jpg');
 
         $data = Extractor::fields($image,
@@ -382,4 +459,29 @@ describe('GPT-6 vision', function () {
             ->and($data)->toHaveKey('total')
             ->and($data['currency'])->toBe('NOK');
     });
+
+    it('can extract data from an image using the remaining GPT-6 models', function (string $model) {
+        $image = ImageContent::file(__DIR__.'/../samples/grocery-receipt-norwegian-spar.jpg');
+
+        $data = Extractor::fields($image,
+            fields: [
+                'store_name' => 'name of the grocery store',
+                'total' => 'total amount as a number',
+                'currency' => 'currency code',
+            ],
+            model: $model,
+            maxTokens: 1000,
+        );
+
+        expect($data)->toBeArray()
+            ->and($data)->toHaveKey('store_name')
+            ->and($data)->toHaveKey('total')
+            ->and($data['currency'])->toBe('NOK');
+    })->with([
+        Engine::GPT_6_3_ASTRA,
+        Engine::GPT_6_2_ASTRA,
+        Engine::GPT_6_2_SOL,
+        Engine::GPT_6_ASTRA,
+        Engine::GPT_6_SOL,
+    ]);
 })->group('openai', 'gpt6', 'vision');

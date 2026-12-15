@@ -8,6 +8,31 @@ use OpenAI\Responses\Meta\MetaInformation;
 
 describe('Engine', function () {
     describe('model constants', function () {
+        describe('GPT-6 family', function () {
+            it('has correct GPT-6 values', function (string $constant, string $expected) {
+                expect(constant(Engine::class.'::'.$constant))->toBe($expected);
+            })->with([
+                ['GPT_6_3_ASTRA', 'gpt-6.3-astra'],
+                ['GPT_6_2_ASTRA', 'gpt-6.2-astra'],
+                ['GPT_6_2_SOL', 'gpt-6.2-sol'],
+                ['GPT_6_1_SOL', 'gpt-6.1-sol'],
+                ['GPT_6_1_TERRA', 'gpt-6.1-terra'],
+                ['GPT_6_ASTRA', 'gpt-6-astra'],
+                ['GPT_6_SOL', 'gpt-6-sol'],
+                ['GPT_6_LUNA', 'gpt-6-luna'],
+            ]);
+        });
+
+        describe('GPT-5.6 family', function () {
+            it('has correct GPT-5.6 values', function (string $constant, string $expected) {
+                expect(constant(Engine::class.'::'.$constant))->toBe($expected);
+            })->with([
+                ['GPT_5_6_SOL', 'gpt-5.6-sol'],
+                ['GPT_5_6_TERRA', 'gpt-5.6-terra'],
+                ['GPT_5_6_LUNA', 'gpt-5.6-luna'],
+            ]);
+        });
+
         describe('GPT-5 family', function () {
             it('has correct GPT_5_4 value', function () {
                 expect(Engine::GPT_5_4)->toBe('gpt-5.4');
@@ -157,6 +182,20 @@ describe('Engine', function () {
             expect($method->invoke($engine, 'gpt-6-luna'))->toBeTrue();
             expect($method->invoke($engine, 'gpt-6.1-terra'))->toBeTrue();
             expect($method->invoke($engine, 'gpt-6.1-sol'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-6.2-sol'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-6-sol'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-6-astra'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-6.2-astra'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-6.3-astra'))->toBeTrue();
+        });
+
+        it('returns true for gpt-5.6 family models', function () {
+            $engine = new Engine;
+            $method = new ReflectionMethod($engine, 'isReasoningModel');
+
+            expect($method->invoke($engine, 'gpt-5.6-sol'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-5.6-terra'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-5.6-luna'))->toBeTrue();
         });
 
         it('returns false for non-reasoning models', function () {

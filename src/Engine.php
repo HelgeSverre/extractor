@@ -14,11 +14,28 @@ use OpenAI\Responses\Chat\CreateResponse as ChatResponse;
 class Engine
 {
     // GPT-6 family
+    const GPT_6_3_ASTRA = 'gpt-6.3-astra';
+
+    const GPT_6_2_ASTRA = 'gpt-6.2-astra';
+
+    const GPT_6_2_SOL = 'gpt-6.2-sol';
+
     const GPT_6_1_SOL = 'gpt-6.1-sol';
 
     const GPT_6_1_TERRA = 'gpt-6.1-terra';
 
+    const GPT_6_ASTRA = 'gpt-6-astra';
+
+    const GPT_6_SOL = 'gpt-6-sol';
+
     const GPT_6_LUNA = 'gpt-6-luna';
+
+    // GPT-5.6 family
+    const GPT_5_6_SOL = 'gpt-5.6-sol';
+
+    const GPT_5_6_TERRA = 'gpt-5.6-terra';
+
+    const GPT_5_6_LUNA = 'gpt-5.6-luna';
 
     // GPT-5 family
     const GPT_5_4 = 'gpt-5.4';
