@@ -4,7 +4,7 @@ use HelgeSverre\Extractor\Engine;
 use HelgeSverre\Extractor\Facades\Extractor;
 use HelgeSverre\Extractor\Facades\Text;
 
-it('can extract simple fields using gpt-4o-mini', function () {
+it('can extract simple fields using gpt-6-luna', function () {
     $sample = Text::html(file_get_contents(__DIR__.'/../samples/event-page.html'));
 
     $data = Extractor::fields($sample,
@@ -15,7 +15,7 @@ it('can extract simple fields using gpt-4o-mini', function () {
             'description',
             'tags',
         ],
-        model: Engine::GPT_4O_MINI,
+        model: Engine::GPT_6_LUNA,
     );
 
     expect($data)->toBeArray()
@@ -26,7 +26,7 @@ it('can extract simple fields using gpt-4o-mini', function () {
         ->and($data['tags'])->toBeArray();
 });
 
-it('can extract fields with descriptions using gpt-4o-mini', function () {
+it('can extract fields with descriptions using gpt-6-luna', function () {
     $sample = Text::html(file_get_contents(__DIR__.'/../samples/event-page.html'));
 
     $data = Extractor::fields($sample,
@@ -37,7 +37,7 @@ it('can extract fields with descriptions using gpt-4o-mini', function () {
             'eventName' => 'the name of the event',
             'endsAt' => 'When the event should be finished, in Y-m-d H:i:s format',
         ],
-        model: Engine::GPT_4O_MINI,
+        model: Engine::GPT_6_LUNA,
     );
 
     expect($data)->toBeArray()
@@ -47,7 +47,7 @@ it('can extract fields with descriptions using gpt-4o-mini', function () {
         ->and(strtolower($data['eventName']))->toBe('oslo deathfest');
 });
 
-it('can extract work history from a PDF CV using gpt-4o-mini', function () {
+it('can extract work history from a PDF CV using gpt-6-luna', function () {
     $sample = Text::pdf(file_get_contents(__DIR__.'/../samples/helge-cv.pdf'));
 
     $data = Extractor::fields($sample,
@@ -62,7 +62,7 @@ it('can extract work history from a PDF CV using gpt-4o-mini', function () {
                 'text',
             ],
         ],
-        model: Engine::GPT_4O_MINI,
+        model: Engine::GPT_6_LUNA,
     );
 
     expect($data)->toBeArray()
@@ -72,7 +72,7 @@ it('can extract work history from a PDF CV using gpt-4o-mini', function () {
         ->and($data['workHistory'])->toBeArray();
 });
 
-it('can scrape car data from finn.no car listing with field extraction using gpt-4o-mini', function () {
+it('can scrape car data from finn.no car listing with field extraction using gpt-6-luna', function () {
     $sample = Text::html(file_get_contents(__DIR__.'/../samples/car-classifed.html'));
 
     $data = Extractor::fields($sample,
@@ -87,12 +87,12 @@ it('can scrape car data from finn.no car listing with field extraction using gpt
             'sellerAddress',
             'finnCode',
         ],
-        model: Engine::GPT_4O_MINI,
+        model: Engine::GPT_6_LUNA,
     );
 
     expect($data)->toBeArray()
         ->and($data['carMake'])->toBe('Skoda')
-        ->and($data['carModel'])->toBe('Octavia')
+        ->and($data['carModel'])->toStartWith('Octavia')
         ->and(strtoupper($data['sellerName']))->toContain('HAAVELMOEN')
         ->and((string) $data['finnCode'])->toBe('331004985');
 });

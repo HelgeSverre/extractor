@@ -129,21 +129,6 @@ describe('Engine', function () {
             });
         });
 
-        describe('deprecated aliases', function () {
-            it('has GPT_4_OMNI as alias for GPT_4O', function () {
-                expect(Engine::GPT_4_OMNI)->toBe('gpt-4o');
-                expect(Engine::GPT_4_OMNI)->toBe(Engine::GPT_4O);
-            });
-
-            it('has GPT_4_OMNI_MINI as alias for GPT_4O_MINI', function () {
-                expect(Engine::GPT_4_OMNI_MINI)->toBe('gpt-4o-mini');
-                expect(Engine::GPT_4_OMNI_MINI)->toBe(Engine::GPT_4O_MINI);
-            });
-
-            it('has GPT_4o as alias for GPT_4O', function () {
-                expect(Engine::GPT_4o)->toBe(Engine::GPT_4O);
-            });
-        });
     });
 
     describe('isReasoningModel', function () {

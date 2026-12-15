@@ -7,16 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+
+See [UPGRADING.md](UPGRADING.md) for migration steps.
+
 ### Added
 
 - GPT-6 model constants: `GPT_6_3_ASTRA`, `GPT_6_2_ASTRA`, `GPT_6_2_SOL`, `GPT_6_1_SOL`, `GPT_6_1_TERRA`, `GPT_6_ASTRA`, `GPT_6_SOL`, `GPT_6_LUNA` (#19)
 - GPT-5.6 model constants: `GPT_5_6_SOL`, `GPT_5_6_TERRA`, `GPT_5_6_LUNA` (#19)
 - Integration tests for every GPT-6 and GPT-5.6 model, text and vision (#19)
+- `UPGRADING.md` guide for v0.5.x to v0.6.0
 
 ### Changed
 
-- **BREAKING**: Default model changed from `gpt-4o-mini` to `gpt-6-luna`, the replacement OpenAI names for `gpt-4o-mini`, which it shuts down on 2027-01-14. To keep the old model until then, set `EXTRACTOR_MODEL=gpt-4o-mini` (#19)
+- **BREAKING**: Default model changed from `gpt-4o-mini` to `gpt-6-luna`, the replacement OpenAI names for `gpt-4o-mini`, which it shuts down on 2027-01-14. Apps that published `config/extractor.php` keep their published default until they change or republish it. To keep the old model until its shutdown, set `EXTRACTOR_MODEL=gpt-4o-mini` (#19)
 - Reasoning-model parameter handling (`max_completion_tokens`, no `temperature`) now covers every GPT model from GPT-5 on, including GPT-6 and later major versions (#19)
+- Feature tests use `GPT_6_LUNA` and `GPT_6_2_SOL` instead of `GPT_4O`, `GPT_4O_MINI` and `GPT_4_TURBO`. The receipt tests accept either total printed on the sample receipt (899 incl. VAT, or 2384 paid), because models differ in which one they read
+
+### Deprecated
+
+- Constants for models OpenAI has shut down, to be removed in v0.7.0: `GPT_5`, `GPT_5_PRO`, `GPT_5_MINI`, `GPT_5_NANO`, `O3`, `O3_PRO` (shut down 2026-12-11); `GPT_4_1_NANO`, `GPT_4_TURBO`, `O4_MINI`, `O3_MINI`, `O1`, `O1_PRO` (shut down 2026-10-23)
+- `GPT_5_3`: `gpt-5.3` is not an OpenAI API model ID. To be removed in v0.7.0
+- Constants for models with an announced shutdown: `GPT_4O`, `GPT_4O_MINI`, `GPT_4_1`, `GPT_4_1_MINI` (2027-01-14); `GPT_5_1` (2027-04-01)
+- Each deprecated constant's docblock names OpenAI's replacement model
+
+### Removed
+
+- **BREAKING**: `Engine::GPT_4_OMNI`, `Engine::GPT_4_OMNI_MINI` and `Engine::GPT_4o`, deprecated in v0.5.0. Use `Engine::GPT_6_LUNA`
+- Integration tests for models OpenAI has shut down (`o1`, `o3-mini`, `o4-mini`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`)
 
 ## [0.5.1] - 2026-08-25
 
@@ -278,7 +296,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Spatie/data DTO integration
 - Built-in extractors: Fields, Contacts, Receipt
 
-[Unreleased]: https://github.com/HelgeSverre/extractor/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/HelgeSverre/extractor/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/HelgeSverre/extractor/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/HelgeSverre/extractor/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/HelgeSverre/extractor/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/HelgeSverre/extractor/compare/v0.3.0...v0.4.0

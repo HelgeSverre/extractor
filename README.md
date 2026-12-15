@@ -523,6 +523,9 @@ convenience, most of the accepted models are provided as constants on the `Engin
 When `$model` is omitted, the package uses `config('extractor.model')`, set by the `EXTRACTOR_MODEL` env variable. It
 defaults to `gpt-6-luna`.
 
+For new work, use `Engine::GPT_6_LUNA` for cheap, high-volume extraction, or `Engine::GPT_6_2_SOL` when accuracy
+matters more than cost.
+
 Available Models:
 
 | Model Identifier          | Model             | Note                                                                  |
@@ -540,26 +543,32 @@ Available Models:
 | `Engine::GPT_5_6_LUNA`    | `gpt-5.6-luna`    | Cheapest GPT-5.6 model for high-volume work                           |
 | `Engine::GPT_5_4`         | `gpt-5.4`         | Latest GPT-5 flagship model                                          |
 | `Engine::GPT_5_4_PRO`     | `gpt-5.4-pro`     | Most capable GPT-5 model (Responses API only)                        |
-| `Engine::GPT_5_3`         | `gpt-5.3`         | GPT-5.3 model                                                        |
 | `Engine::GPT_5_2`         | `gpt-5.2`         | GPT-5.2 model                                                        |
 | `Engine::GPT_5_2_PRO`     | `gpt-5.2-pro`     | GPT-5.2 pro reasoning variant                                        |
-| `Engine::GPT_5_1`         | `gpt-5.1`         | GPT-5.1 model                                                        |
-| `Engine::GPT_5`           | `gpt-5`           | GPT-5 base model                                                     |
-| `Engine::GPT_5_PRO`       | `gpt-5-pro`       | GPT-5 pro reasoning variant                                          |
-| `Engine::GPT_5_MINI`      | `gpt-5-mini`      | Compact GPT-5 model, good balance of speed and quality                |
-| `Engine::GPT_5_NANO`      | `gpt-5-nano`      | Smallest GPT-5 model, fastest and cheapest                            |
-| `Engine::GPT_4_1`         | `gpt-4.1`         | GPT-4.1 model with strong instruction following                      |
-| `Engine::GPT_4_1_MINI`    | `gpt-4.1-mini`    | Compact GPT-4.1 model                                                |
-| `Engine::GPT_4_1_NANO`    | `gpt-4.1-nano`    | Smallest GPT-4.1 model, fastest and cheapest                         |
-| `Engine::GPT_4O`          | `gpt-4o`          | GPT-4o with vision support; OpenAI shuts it down on 2027-01-14        |
-| `Engine::GPT_4O_MINI`     | `gpt-4o-mini`     | Compact GPT-4o; OpenAI shuts it down on 2027-01-14                    |
-| `Engine::GPT_4_TURBO`     | `gpt-4-turbo`     | GPT-4 Turbo                                                          |
-| `Engine::O4_MINI`         | `o4-mini`         | Latest compact reasoning model                                       |
-| `Engine::O3`              | `o3`              | O3 reasoning model                                                   |
-| `Engine::O3_MINI`         | `o3-mini`         | Compact O3 reasoning model                                           |
-| `Engine::O3_PRO`          | `o3-pro`          | O3 pro reasoning model                                               |
-| `Engine::O1`              | `o1`              | O1 reasoning model                                                   |
-| `Engine::O1_PRO`          | `o1-pro`          | O1 pro reasoning model                                               |
+
+Deprecated models. OpenAI has shut down, or announced the shutdown of, these models. Constants for models that are
+already shut down will be removed in v0.7.0.
+
+| Constant                  | Model             | OpenAI shutdown | Use instead               |
+| ------------------------- | ----------------- | --------------- | ------------------------- |
+| `Engine::GPT_5_1`         | `gpt-5.1`         | 2027-04-01      | `Engine::GPT_6_2_SOL`     |
+| `Engine::GPT_4_1`         | `gpt-4.1`         | 2027-01-14      | `Engine::GPT_6_LUNA`      |
+| `Engine::GPT_4_1_MINI`    | `gpt-4.1-mini`    | 2027-01-14      | `Engine::GPT_6_LUNA`      |
+| `Engine::GPT_4O`          | `gpt-4o`          | 2027-01-14      | `Engine::GPT_6_LUNA`      |
+| `Engine::GPT_4O_MINI`     | `gpt-4o-mini`     | 2027-01-14      | `Engine::GPT_6_LUNA`      |
+| `Engine::GPT_5`           | `gpt-5`           | 2026-12-11      | `Engine::GPT_6_2_SOL`     |
+| `Engine::GPT_5_PRO`       | `gpt-5-pro`       | 2026-12-11      | `Engine::GPT_6_2_SOL`     |
+| `Engine::GPT_5_MINI`      | `gpt-5-mini`      | 2026-12-11      | `Engine::GPT_6_1_TERRA`   |
+| `Engine::GPT_5_NANO`      | `gpt-5-nano`      | 2026-12-11      | `Engine::GPT_6_LUNA`      |
+| `Engine::O3`              | `o3`              | 2026-12-11      | `Engine::GPT_6_2_SOL`     |
+| `Engine::O3_PRO`          | `o3-pro`          | 2026-12-11      | `Engine::GPT_6_2_SOL`     |
+| `Engine::GPT_4_1_NANO`    | `gpt-4.1-nano`    | 2026-10-23      | `Engine::GPT_5_6_LUNA`    |
+| `Engine::GPT_4_TURBO`     | `gpt-4-turbo`     | 2026-10-23      | `Engine::GPT_5_6_SOL`     |
+| `Engine::O4_MINI`         | `o4-mini`         | 2026-10-23      | `Engine::GPT_5_6_TERRA`   |
+| `Engine::O3_MINI`         | `o3-mini`         | 2026-10-23      | `Engine::GPT_5_6_SOL`     |
+| `Engine::O1`              | `o1`              | 2026-10-23      | `Engine::GPT_5_6_SOL`     |
+| `Engine::O1_PRO`          | `o1-pro`          | 2026-10-23      | `Engine::GPT_5_6_SOL`     |
+| `Engine::GPT_5_3`         | `gpt-5.3`         | Not an API ID   | `Engine::GPT_6_2_SOL`     |
 
 **`$maxTokens` (int)**
 
