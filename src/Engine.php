@@ -133,7 +133,8 @@ class Engine
      * Models that require max_completion_tokens instead of max_tokens
      * and do not support temperature parameter.
      *
-     * This includes O-series reasoning models and GPT-5 family models.
+     * This includes O-series reasoning models and every GPT model from
+     * GPT-5 on (GPT-5.x, GPT-6.x and later major versions).
      */
     protected function isReasoningModel(string $model): bool
     {
