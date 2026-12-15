@@ -150,6 +150,15 @@ describe('Engine', function () {
             expect($method->invoke($engine, 'gpt-5.4-pro'))->toBeTrue();
         });
 
+        it('returns true for gpt-6 family models', function () {
+            $engine = new Engine;
+            $method = new ReflectionMethod($engine, 'isReasoningModel');
+
+            expect($method->invoke($engine, 'gpt-6-luna'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-6.1-terra'))->toBeTrue();
+            expect($method->invoke($engine, 'gpt-6.1-sol'))->toBeTrue();
+        });
+
         it('returns false for non-reasoning models', function () {
             $engine = new Engine;
             $method = new ReflectionMethod($engine, 'isReasoningModel');

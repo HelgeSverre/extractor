@@ -13,6 +13,13 @@ use OpenAI\Responses\Chat\CreateResponse as ChatResponse;
 
 class Engine
 {
+    // GPT-6 family
+    const GPT_6_1_SOL = 'gpt-6.1-sol';
+
+    const GPT_6_1_TERRA = 'gpt-6.1-terra';
+
+    const GPT_6_LUNA = 'gpt-6-luna';
+
     // GPT-5 family
     const GPT_5_4 = 'gpt-5.4';
 
@@ -113,7 +120,7 @@ class Engine
      */
     protected function isReasoningModel(string $model): bool
     {
-        return (bool) preg_match('/^(o\d|gpt-5)/', $model);
+        return (bool) preg_match('/^(o\d|gpt-([5-9]|\d{2}))/', $model);
     }
 
     protected function buildMessages(Extractor $extractor, TextContent|string $input, string $prompt): array
