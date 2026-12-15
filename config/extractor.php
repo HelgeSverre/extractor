@@ -11,7 +11,7 @@ return [
     |
     */
 
-    'model' => env('EXTRACTOR_MODEL', 'gpt-4o-mini'),
+    'model' => env('EXTRACTOR_MODEL', 'gpt-6-luna'),
 
     /*
     |--------------------------------------------------------------------------

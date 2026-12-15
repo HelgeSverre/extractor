@@ -13,6 +13,30 @@ use OpenAI\Responses\Chat\CreateResponse as ChatResponse;
 
 class Engine
 {
+    // GPT-6 family
+    const GPT_6_3_ASTRA = 'gpt-6.3-astra';
+
+    const GPT_6_2_ASTRA = 'gpt-6.2-astra';
+
+    const GPT_6_2_SOL = 'gpt-6.2-sol';
+
+    const GPT_6_1_SOL = 'gpt-6.1-sol';
+
+    const GPT_6_1_TERRA = 'gpt-6.1-terra';
+
+    const GPT_6_ASTRA = 'gpt-6-astra';
+
+    const GPT_6_SOL = 'gpt-6-sol';
+
+    const GPT_6_LUNA = 'gpt-6-luna';
+
+    // GPT-5.6 family
+    const GPT_5_6_SOL = 'gpt-5.6-sol';
+
+    const GPT_5_6_TERRA = 'gpt-5.6-terra';
+
+    const GPT_5_6_LUNA = 'gpt-5.6-luna';
+
     // GPT-5 family
     const GPT_5_4 = 'gpt-5.4';
 
@@ -109,11 +133,12 @@ class Engine
      * Models that require max_completion_tokens instead of max_tokens
      * and do not support temperature parameter.
      *
-     * This includes O-series reasoning models and GPT-5 family models.
+     * This includes O-series reasoning models and every GPT model from
+     * GPT-5 on (GPT-5.x, GPT-6.x and later major versions).
      */
     protected function isReasoningModel(string $model): bool
     {
-        return (bool) preg_match('/^(o\d|gpt-5)/', $model);
+        return (bool) preg_match('/^(o\d|gpt-([5-9]|\d{2}))/', $model);
     }
 
     protected function buildMessages(Extractor $extractor, TextContent|string $input, string $prompt): array

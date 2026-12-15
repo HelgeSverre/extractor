@@ -48,7 +48,7 @@ $menu = Extractor::fields($textFromImage,
             'price' => 'price of the dish as a number',
         ],
     ],
-    model: Engine::GPT_4O_MINI,
+    model: Engine::GPT_6_LUNA,
     maxTokens: 4000,
 );
 ```
@@ -197,17 +197,16 @@ $data = Extractor::fields($sample,
             'text',
         ],
     ],
-    model: Engine::GPT_4O_MINI,
+    model: Engine::GPT_6_LUNA,
 );
 ```
 
-## Using GPT-4-Vision with Extractor
+## Using Vision with Extractor
 
 **Note**: This feature is still WIP.
 
-The `Extractor` package also integrates with OpenAI's new Vision API, leveraging the powerful `gpt-4o`
-model to extract
-structured data from images. This feature enables you to analyze and interpret visual content with ease, whether it's
+The `Extractor` package also sends images to OpenAI's vision input to extract structured data from them. Every GPT-6
+and GPT-5.6 model accepts image input. This feature enables you to analyze and interpret visual content with ease, whether it's
 reading text from images, extracting data from charts, or understanding complex visual scenarios.
 
 ### How to Use OpenAI's Vision API with ImageContent
@@ -267,7 +266,7 @@ $data = Extractor::fields(
         'price',
         'description',
     ],
-    model: Engine::GPT_4O,
+    model: Engine::GPT_6_LUNA,
 );
 ```
 
@@ -521,10 +520,24 @@ This parameter specifies the OpenAI model used for the extraction process.
 It accepts a `string` value. Different models have different speed/accuracy characteristics and use cases, for
 convenience, most of the accepted models are provided as constants on the `Engine` class.
 
+When `$model` is omitted, the package uses `config('extractor.model')`, set by the `EXTRACTOR_MODEL` env variable. It
+defaults to `gpt-6-luna`.
+
 Available Models:
 
 | Model Identifier          | Model             | Note                                                                  |
 | ------------------------- | ----------------- | --------------------------------------------------------------------- |
+| `Engine::GPT_6_3_ASTRA`   | `gpt-6.3-astra`   | Most capable GPT-6 model, recommended by OpenAI as the starting point |
+| `Engine::GPT_6_2_ASTRA`   | `gpt-6.2-astra`   | Previous GPT-6 Astra release                                          |
+| `Engine::GPT_6_2_SOL`     | `gpt-6.2-sol`     | Balances intelligence and cost                                        |
+| `Engine::GPT_6_1_SOL`     | `gpt-6.1-sol`     | Previous GPT-6 Sol release                                            |
+| `Engine::GPT_6_1_TERRA`   | `gpt-6.1-terra`   | Fast, efficient GPT-6 model                                           |
+| `Engine::GPT_6_ASTRA`     | `gpt-6-astra`     | First GPT-6 Astra release                                             |
+| `Engine::GPT_6_SOL`       | `gpt-6-sol`       | First GPT-6 Sol release                                               |
+| `Engine::GPT_6_LUNA`      | `gpt-6-luna`      | Cheapest GPT-6 model for high-volume work, the package default        |
+| `Engine::GPT_5_6_SOL`     | `gpt-5.6-sol`     | Flagship GPT-5.6 model                                                |
+| `Engine::GPT_5_6_TERRA`   | `gpt-5.6-terra`   | GPT-5.6 model balancing intelligence and cost                         |
+| `Engine::GPT_5_6_LUNA`    | `gpt-5.6-luna`    | Cheapest GPT-5.6 model for high-volume work                           |
 | `Engine::GPT_5_4`         | `gpt-5.4`         | Latest GPT-5 flagship model                                          |
 | `Engine::GPT_5_4_PRO`     | `gpt-5.4-pro`     | Most capable GPT-5 model (Responses API only)                        |
 | `Engine::GPT_5_3`         | `gpt-5.3`         | GPT-5.3 model                                                        |
@@ -538,8 +551,8 @@ Available Models:
 | `Engine::GPT_4_1`         | `gpt-4.1`         | GPT-4.1 model with strong instruction following                      |
 | `Engine::GPT_4_1_MINI`    | `gpt-4.1-mini`    | Compact GPT-4.1 model                                                |
 | `Engine::GPT_4_1_NANO`    | `gpt-4.1-nano`    | Smallest GPT-4.1 model, fastest and cheapest                         |
-| `Engine::GPT_4O`          | `gpt-4o`          | GPT-4o with vision support                                           |
-| `Engine::GPT_4O_MINI`     | `gpt-4o-mini`     | Compact GPT-4o, great default for most extractions                   |
+| `Engine::GPT_4O`          | `gpt-4o`          | GPT-4o with vision support; OpenAI shuts it down on 2027-01-14        |
+| `Engine::GPT_4O_MINI`     | `gpt-4o-mini`     | Compact GPT-4o; OpenAI shuts it down on 2027-01-14                    |
 | `Engine::GPT_4_TURBO`     | `gpt-4-turbo`     | GPT-4 Turbo                                                          |
 | `Engine::O4_MINI`         | `o4-mini`         | Latest compact reasoning model                                       |
 | `Engine::O3`              | `o3`              | O3 reasoning model                                                   |
@@ -554,7 +567,7 @@ The maximum number of tokens that the model will process.
 The default value is `2000`, and adjusting this value may be necessary for very long text. A value of 2000 is usually
 sufficient.
 
-> **Note:** For O-series reasoning models and GPT-5 family models, `max_completion_tokens` is used automatically instead of `max_tokens`.
+> **Note:** For O-series reasoning models and GPT-5 and later models (including GPT-5.6 and GPT-6), `max_completion_tokens` is used automatically instead of `max_tokens`.
 
 **`$temperature` (float)**
 
@@ -563,7 +576,7 @@ Controls the randomness/creativity of the model's output.
 A higher value (e.g., 0.8) makes the output more random, which is usually not desired in this context. A recommended
 value is 0.1 or 0.2; anything over 0.5 tends to be less useful. The default is `0.1`.
 
-> **Note:** O-series reasoning models and GPT-5 family models do not support the `temperature` parameter — it is automatically omitted for these models.
+> **Note:** O-series reasoning models and GPT-5 and later models (including GPT-5.6 and GPT-6) do not support the `temperature` parameter — it is automatically omitted for these models.
 
 ## Development
 

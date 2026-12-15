@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- GPT-6 model constants: `GPT_6_3_ASTRA`, `GPT_6_2_ASTRA`, `GPT_6_2_SOL`, `GPT_6_1_SOL`, `GPT_6_1_TERRA`, `GPT_6_ASTRA`, `GPT_6_SOL`, `GPT_6_LUNA` (#19)
+- GPT-5.6 model constants: `GPT_5_6_SOL`, `GPT_5_6_TERRA`, `GPT_5_6_LUNA` (#19)
+- Integration tests for every GPT-6 and GPT-5.6 model, text and vision (#19)
+
+### Changed
+
+- **BREAKING**: Default model changed from `gpt-4o-mini` to `gpt-6-luna`, the replacement OpenAI names for `gpt-4o-mini`, which it shuts down on 2027-01-14. To keep the old model until then, set `EXTRACTOR_MODEL=gpt-4o-mini` (#19)
+- Reasoning-model parameter handling (`max_completion_tokens`, no `temperature`) now covers every GPT model from GPT-5 on, including GPT-6 and later major versions (#19)
+
 ## [0.5.1] - 2026-08-25
 
 ### Changed

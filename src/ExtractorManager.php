@@ -93,7 +93,7 @@ class ExtractorManager
 
     protected function defaultModel(): string
     {
-        return config('extractor.model', 'gpt-4o-mini');
+        return config('extractor.model', 'gpt-6-luna');
     }
 
     protected function resolveExtractor(string|Extractor $nameOrClass): Extractor

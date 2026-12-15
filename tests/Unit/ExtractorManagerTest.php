@@ -140,18 +140,18 @@ describe('ExtractorManager', function () {
     });
 
     describe('defaultModel', function () {
-        it('returns gpt-4o-mini by default', function () {
+        it('returns gpt-6-luna by default', function () {
             $manager = app(ExtractorManager::class);
 
             $reflection = new ReflectionClass($manager);
             $method = $reflection->getMethod('defaultModel');
             $method->setAccessible(true);
 
-            expect($method->invoke($manager))->toBe('gpt-4o-mini');
+            expect($method->invoke($manager))->toBe('gpt-6-luna');
         });
 
         it('returns configured model when extractor.model config is set', function () {
-            config(['extractor.model' => 'gpt-4o']);
+            config(['extractor.model' => 'gpt-6.1-sol']);
 
             $manager = app(ExtractorManager::class);
 
@@ -159,7 +159,7 @@ describe('ExtractorManager', function () {
             $method = $reflection->getMethod('defaultModel');
             $method->setAccessible(true);
 
-            expect($method->invoke($manager))->toBe('gpt-4o');
+            expect($method->invoke($manager))->toBe('gpt-6.1-sol');
         });
     });
 });
